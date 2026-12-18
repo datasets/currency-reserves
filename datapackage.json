@@ -1,0 +1,262 @@
+{
+  "name": "currency-reserves",
+  "title": "Currency Shares of World Foreign Exchange Reserves Since 1999",
+  "description": "The US dollar's share of the world's foreign exchange reserves has fallen from 71% in 1999 to 56%, its lowest on record, but the euro (21%) and China's renminbi (2%) have barely gained: the shift has gone to smaller currencies such as the Canadian and Australian dollars. Quarterly currency shares and amounts of official reserves since 1999, from the IMF's COFER survey. Updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "dollar share of global reserves",
+    "currency composition of foreign exchange reserves",
+    "COFER",
+    "reserve currency",
+    "de-dollarization",
+    "euro share of reserves",
+    "renminbi reserves",
+    "central bank reserves by currency",
+    "IMF COFER data",
+    "is the dollar losing reserve status"
+  ],
+  "licenses": [
+    {
+      "name": "other-at",
+      "title": "IMF Special Terms for Statistical Data: users may download, copy, create derivative works, publish and distribute the data with attribution (\"Source: International Monetary Fund, Currency Composition of Official Foreign Exchange Reserves (COFER)\"), without intentionally altering its nature or accuracy, and should pass these terms on to their users; anyone selling it as a standalone product must tell buyers it is free from the IMF; for other commercial reuse ask copyright@imf.org.",
+      "path": "https://www.imf.org/en/About/copyright-and-terms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "International Monetary Fund, Currency Composition of Official Foreign Exchange Reserves (COFER), IMF SDMX API",
+      "path": "https://api.imf.org/external/sdmx/2.1/data/COFER/all"
+    },
+    {
+      "title": "IMF COFER data page",
+      "path": "https://data.imf.org/en/datasets/IMF.STA:COFER"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 150,
+    "gate": {
+      "resources": {
+        "currency-shares": {
+          "key": "quarter",
+          "dateField": "date",
+          "minRows": 110
+        },
+        "reserves": {
+          "key": "quarter",
+          "dateField": "date",
+          "minRows": 110
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "currency-shares",
+      "path": "data/currency-shares.csv",
+      "title": "Currency shares of world allocated foreign exchange reserves, quarterly",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "End of the quarter."
+          },
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter, for example 2026-Q3."
+          },
+          {
+            "name": "usd",
+            "type": "number",
+            "description": "Share of allocated reserves held in the US dollar, percent."
+          },
+          {
+            "name": "eur",
+            "type": "number",
+            "description": "Share of allocated reserves held in the euro (from 1999), percent."
+          },
+          {
+            "name": "cny",
+            "type": "number",
+            "description": "Share of allocated reserves held in the Chinese renminbi (from Q4 2016), percent."
+          },
+          {
+            "name": "jpy",
+            "type": "number",
+            "description": "Share of allocated reserves held in the Japanese yen, percent."
+          },
+          {
+            "name": "gbp",
+            "type": "number",
+            "description": "Share of allocated reserves held in the pound sterling, percent."
+          },
+          {
+            "name": "cad",
+            "type": "number",
+            "description": "Share of allocated reserves held in the Canadian dollar (from Q4 2012), percent."
+          },
+          {
+            "name": "aud",
+            "type": "number",
+            "description": "Share of allocated reserves held in the Australian dollar (from Q4 2012), percent."
+          },
+          {
+            "name": "chf",
+            "type": "number",
+            "description": "Share of allocated reserves held in the Swiss franc, percent."
+          },
+          {
+            "name": "other",
+            "type": "number",
+            "description": "Share of allocated reserves held in the all other currencies (including the Canadian and Australian dollars and the renminbi before they were shown separately), percent."
+          }
+        ],
+        "primaryKey": [
+          "quarter"
+        ]
+      }
+    },
+    {
+      "name": "reserves",
+      "path": "data/reserves.csv",
+      "title": "World foreign exchange reserves by currency, billion US dollars, quarterly",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "End of the quarter."
+          },
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter."
+          },
+          {
+            "name": "total_reserves",
+            "type": "number",
+            "description": "Total official foreign exchange reserves of the reporting countries, billion US dollars."
+          },
+          {
+            "name": "allocated_reserves",
+            "type": "number",
+            "description": "Reserves with a currency composition, reported or (from 2000) estimated by the IMF, billion US dollars."
+          },
+          {
+            "name": "unallocated_reserves",
+            "type": "number",
+            "description": "Reserves whose currency composition is neither reported nor estimated, billion US dollars (only 1999: from 2000 the IMF estimates the composition of reserves whose holders do not report it, so this is zero)."
+          },
+          {
+            "name": "imputed_share",
+            "type": "number",
+            "description": "Share of total reserves whose currency composition the IMF estimated rather than received, percent (published from Q3 2025)."
+          },
+          {
+            "name": "usd_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the US dollar, billion US dollars."
+          },
+          {
+            "name": "eur_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the euro (from 1999), billion US dollars."
+          },
+          {
+            "name": "cny_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the Chinese renminbi (from Q4 2016), billion US dollars."
+          },
+          {
+            "name": "jpy_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the Japanese yen, billion US dollars."
+          },
+          {
+            "name": "gbp_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the pound sterling, billion US dollars."
+          },
+          {
+            "name": "cad_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the Canadian dollar (from Q4 2012), billion US dollars."
+          },
+          {
+            "name": "aud_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the Australian dollar (from Q4 2012), billion US dollars."
+          },
+          {
+            "name": "chf_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the Swiss franc, billion US dollars."
+          },
+          {
+            "name": "other_reserves",
+            "type": "number",
+            "description": "Allocated reserves held in the all other currencies (including the Canadian and Australian dollars and the renminbi before they were shown separately), billion US dollars."
+          }
+        ],
+        "primaryKey": [
+          "quarter"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "dollar-share",
+      "title": "The dollar's share of world reserves has fallen from 71% to 56% since 1999",
+      "description": "Share of the world's allocated foreign exchange reserves held in US dollars (dark) and euros (grey), percent, quarterly since 1999.",
+      "resourceName": "currency-shares",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 40,
+        "dateFields": [
+          "date"
+        ],
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            80
+          ],
+          "label": "Share of world reserves (%)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "eur",
+            "stroke": "#8b929d",
+            "sort": "date"
+          },
+          {
+            "type": "line",
+            "x": "date",
+            "y": "usd",
+            "stroke": "#111827",
+            "sort": "date",
+            "tip": true
+          }
+        ]
+      }
+    }
+  ]
+}

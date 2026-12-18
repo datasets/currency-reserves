@@ -116,7 +116,7 @@
           {
             "name": "other",
             "type": "number",
-            "description": "Share of allocated reserves held in the all other currencies (including the Canadian and Australian dollars and the renminbi before they were shown separately), percent."
+            "description": "Share of allocated reserves held in the other currencies (including the Canadian and Australian dollars and the renminbi before they were shown separately), percent."
           }
         ],
         "primaryKey": [
@@ -146,7 +146,7 @@
           {
             "name": "total_reserves",
             "type": "number",
-            "description": "Total official foreign exchange reserves of the reporting countries, billion US dollars."
+            "description": "Total official foreign exchange reserves of all countries (reported plus, from 2000, IMF-estimated), billion US dollars; 1999 amounts cover only reported reserves and are not comparable with later ones."
           },
           {
             "name": "allocated_reserves",
@@ -206,7 +206,7 @@
           {
             "name": "other_reserves",
             "type": "number",
-            "description": "Allocated reserves held in the all other currencies (including the Canadian and Australian dollars and the renminbi before they were shown separately), billion US dollars."
+            "description": "Allocated reserves held in the other currencies (including the Canadian and Australian dollars and the renminbi before they were shown separately), billion US dollars."
           }
         ],
         "primaryKey": [

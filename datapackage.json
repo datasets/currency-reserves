@@ -1,7 +1,7 @@
 {
   "name": "currency-reserves",
   "title": "Currency Shares of World Foreign Exchange Reserves Since 1999",
-  "description": "The US dollar's share of the world's foreign exchange reserves has fallen from 71% in 1999 to 56%, its lowest on record, but the euro (21%) and China's renminbi (2%) have barely gained: the shift has gone to smaller currencies such as the Canadian and Australian dollars. Quarterly currency shares and amounts of official reserves since 1999, from the IMF's COFER survey. Updated monthly.",
+  "description": "The world's central banks hold more Canadian dollars than Chinese renminbi: 2.5% of their reserves against 2.1% in late 2026. The US dollar's share of the world's foreign exchange reserves has fallen from 71% in 1999 to 56%, its lowest on record, but the euro (21%) and China's renminbi (2%) have barely gained: the shift has gone to smaller currencies such as the Canadian and Australian dollars. Quarterly currency shares and amounts of official reserves since 1999, from the IMF's COFER survey. Updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [

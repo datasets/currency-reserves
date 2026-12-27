@@ -1,4 +1,4 @@
-Is the dollar losing its place as the world's reserve currency? This dataset gives the currency make-up of the foreign exchange reserves held by the world's central banks every quarter since 1999, as shares and in US dollars, from the IMF's survey of Currency Composition of Official Foreign Exchange Reserves (COFER). It is updated monthly.
+The world's central banks hold more Canadian dollars than Chinese renminbi: 2.5% of their reserves against 2.1% in late 2026. This dataset gives the currency make-up of the foreign exchange reserves held by the world's central banks every quarter since 1999, as shares and in US dollars, from the IMF's survey of Currency Composition of Official Foreign Exchange Reserves (COFER). It is updated monthly.
 
 ## What stands out
 
